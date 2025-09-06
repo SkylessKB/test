@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Códigos</title>
+  <style>
+    body { background-color: #000; color: #0f0; font-family: monospace; padding: 20px; }
+    h1 { color: #0f0; }
+    #log { border: 1px solid #0f0; padding: 10px; height: 150px; overflow-y: auto; margin-top: 15px; }
+    input, button { background: #111; color: #0f0; border: 1px solid #0f0; padding: 5px; }
+  </style>
+</head>
+<body>
+  <h1>🔒 Portal de Códigos</h1>
+  <p id="prompt"></p>
+  <input id="answer" type="text" placeholder="Escribe tu código aquí" />
+  <button onclick="check()">Enviar</button>
+  <div id="log"></div>
+
+  <script>
+    const levels = [
+      { prompt: "Nivel 1: Desencripta este mensaje César(+3): KHOOR", solution: "HOLA" },
+      { prompt: "Nivel 2: Decodifica este Base64: U0VDUkVU", solution: "SECRETO" },
+      { prompt: "Nivel 3: Resuelve el acertijo → Me ves en la noche, pero no en el día. ¿Qué soy?", solution: "ESTRELLA" }
+    ];
+
+    let current = 0;
+    const promptEl = document.getElementById("prompt");
+    const logEl = document.getElementById("log");
+    const answerEl = document.getElementById("answer");
+
+    function normalize(str) {
+      return str.trim().toUpperCase();
+    }
+
+    function showPrompt() {
+      promptEl.textContent = levels[current].prompt;
+    }
+
+    function log(msg) {
+      logEl.innerHTML += msg + "<br/>";
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function check() {
+      const input = normalize(answerEl.value);
+      if (input === normalize(levels[current].solution)) {
+        log("✅ Correcto: " + input);
+        current++;
+        if (current < levels.length) {
+          showPrompt();
+        } else {
+          log("🎉 ¡Has completado todos los niveles!");
+          promptEl.textContent = "Juego terminado.";
+        }
+      } else {
+        log("❌ Incorrecto: " + input);
+      }
+      answerEl.value = "";
+    }
+
+    showPrompt();
+  </script>
+</body>
+</html>
